@@ -357,10 +357,12 @@ footer p {
 	margin: 44px 0 0;
 }
 .doc p,
-.doc ul {
+.doc ul,
+.doc ol {
 	margin: 12px 0 0;
 }
-.doc ul {
+.doc ul,
+.doc ol {
 	padding-left: 22px;
 }
 .doc li + li {

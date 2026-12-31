@@ -12,6 +12,7 @@ PAGES = {
     'index': ('Deskthru: your desk, thru your thumb', 'Your Mac on your iPhone: its screen, sound, keyboard and pointer, made for a small screen and one hand. No server, no account.', '/'),
     'privacy': ('Privacy | Deskthru', 'What Deskthru keeps on your devices, what leaves them, and how to delete it.', '/privacy'),
     'support': ('Help | Deskthru', 'How to set up Deskthru on your Mac and iPhone, and where to write.', '/support'),
+    'vpn': ('Away from home | Deskthru', 'How to reach your Mac from anywhere with Deskthru, over Tailscale or another VPN you already use.', '/vpn'),
     '404': ('Page not found | Deskthru', 'This page does not exist.', '/404'),
 }
 FRAME = '''<!doctype html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Away from home | Deskthru</title>
+<meta name="description" content="How to reach your Mac from anywhere with Deskthru, over Tailscale or another VPN you already use.">
+<link rel="canonical" href="https://deskthru.github.io/vpn">
+<meta property="og:title" content="Away from home | Deskthru">
+<meta property="og:description" content="How to reach your Mac from anywhere with Deskthru, over Tailscale or another VPN you already use.">
+<meta property="og:url" content="https://deskthru.github.io/vpn">
+<meta property="og:image" content="https://deskthru.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/deskthru-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/deskthru-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a href="/"><picture><source srcset="/assets/deskthru-logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="/assets/deskthru-logo.svg" alt="Deskthru home" width="149" height="34"></picture></a>
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#price">Price</a><a href="/support">Help</a></nav>
+</div></header>
+<main>
+<div class="wrap doc">
+<h1>Use your Mac away from home</h1>
+<p>Deskthru has no server, so away from your Wi-Fi the iPhone reaches your Mac over a VPN that both are on. Deskthru does not include one. This page sets it up with Tailscale, and other VPNs work the same way.</p>
+
+<h2 id="need">What you need</h2>
+<ul>
+<li>Deskthru on the Mac and the iPhone, <a href="/support#install">already paired</a> and working at home.</li>
+<li>Deskthru Pro, bought once in the iPhone app. On the same Wi-Fi you don’t need it.</li>
+<li>A Tailscale account. Its <a href="https://tailscale.com/pricing">Personal plan</a> is free for non-commercial use.</li>
+</ul>
+
+<h2 id="tailscale">Set up Tailscale</h2>
+<ol>
+<li><strong>On the Mac,</strong> <a href="https://tailscale.com/kb/1016/install-mac">install Tailscale</a>, allow what it asks for, and sign in.</li>
+<li><strong>On the iPhone,</strong> <a href="https://tailscale.com/kb/1020/install-ios">install Tailscale</a> from the App Store, allow the VPN configuration, and sign in with the same account.</li>
+<li><strong>Still at home,</strong> with Tailscale on, connect to the Mac in Deskthru once. The iPhone now learns the Mac’s address in the VPN.</li>
+<li><strong>Try it:</strong> turn Wi-Fi off on the iPhone, leave Tailscale on, and connect again. The controls in Deskthru now say VPN instead of Wi-Fi.</li>
+</ol>
+
+<h2 id="ready">Before you leave home</h2>
+<ul>
+<li><strong>Keep the Mac awake.</strong> Deskthru can wake a sleeping Mac only on the same Wi-Fi. On a laptop, keep it plugged in with the lid open, and turn on “Prevent automatic sleeping on power adapter when the display is off” in System Settings, Battery, Options. On other Macs a similar switch is under Energy.</li>
+<li><strong>Keep Deskthru and Tailscale open on the Mac.</strong> “Open at Login” in Deskthru’s menu helps after a restart, but somebody still has to log in to the Mac.</li>
+<li><strong>Stop the Mac’s sign-in from running out.</strong> Tailscale asks each device to sign in again, by default after 180 days. You can <a href="https://tailscale.com/kb/1028/key-expiry">turn that off for the Mac</a>.</li>
+<li><strong>Let the iPhone turn the VPN on by itself,</strong> if you like, with <a href="https://tailscale.com/kb/1291/ios-vpn-on-demand">VPN On Demand</a> in Tailscale’s settings.</li>
+</ul>
+
+<h2 id="others">Another VPN</h2>
+<p>WireGuard, ZeroTier or your router’s own VPN work too, if they let the iPhone reach the Mac. Connect once at home with the VPN on, as above. If a firewall is in the way, Deskthru uses port 47800 on the Mac, UDP and TCP.</p>
+<p>A VPN that only hides your internet address or changes your country does not help. It does not connect your own devices to each other.</p>
+
+<h2 id="trouble">If it does not connect</h2>
+<ul>
+<li>Check that the VPN is on, on both devices, and that both use the same account or network.</li>
+<li>Check that the Mac is awake and logged in, and that Deskthru is open on it.</li>
+<li>If the Mac joined the VPN after you last used Deskthru, connect once at home, so that the iPhone learns the new address.</li>
+<li>If the picture is slow, the VPN may be sending it through a relay. <a href="https://tailscale.com/kb/1257/connection-types">Tailscale explains how to see that</a>.</li>
+</ul>
+<p>Still stuck? Write to <a href="mailto:desk@plainlab.dev">desk@plainlab.dev</a>.</p>
+</div>
+</main>
+<footer><div class="wrap">
+<span>Deskthru</span>
+<nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="https://github.com/deskthru/deskthru/releases">Releases</a><a href="/support">Help</a><a href="mailto:desk@plainlab.dev">desk@plainlab.dev</a></nav>
+<p>Deskthru is independent. It is not made, endorsed or sponsored by Apple or by any VPN it works over. Mac, iPhone and the other names belong to their owners.</p>
+</div></footer>
+</body>
+</html>
