@@ -9,26 +9,27 @@
 <li><strong>Keys and paired devices:</strong> each app keeps its own key and the list of devices it is paired with, with their names, in the keychain. The iPhone also keeps the addresses of your Macs, so that it can find and wake them.</li>
 <li><strong>Your settings,</strong> such as the pointer’s speed and whether sound is on.</li>
 <li><strong>Files you send:</strong> they are saved in Downloads on the Mac, or where you choose on the iPhone. Until then the iPhone holds a temporary copy, which it deletes.</li>
-<li><strong>The picture and the sound</strong> of your Mac are shown and played on the iPhone, and not saved. Neither is what your microphone hears.</li>
+<li><strong>The picture and the sound</strong> of your Mac are shown and played on the iPhone, and Deskthru does not save them. Neither does it save what your microphone hears. iOS itself may keep a picture of the last screen for its app switcher; with “Ask for Face ID” on in Deskthru, that shows a lock instead.</li>
 </ul>
 
 <h2>Between your devices</h2>
 <ul>
-<li>Everything is encrypted from the iPhone to the Mac, also inside a VPN.</li>
+<li>Everything between a paired iPhone and Mac is encrypted, also inside a VPN.</li>
+<li><strong>Finding and waking your Mac:</strong> while the Mac app is open, it announces the Mac’s name and a short ID on your local network, so that your iPhone can find it. To wake a sleeping Mac, the iPhone sends the Mac’s hardware address on that network. Neither is encrypted, so others on the same network can see them.</li>
 <li>A Mac accepts only iPhones that somebody at that Mac allowed. An allowed iPhone can see and control that Mac whenever it is on, until you remove it.</li>
-<li><strong>Copy and paste:</strong> during a session, what is copied on the Mac is offered to the iPhone. What a password manager marks as secret never leaves the Mac. What is copied on the iPhone is read only when you tap Paste.</li>
+<li><strong>Copy and paste:</strong> during a session, what is copied on the Mac is offered to the iPhone, which may at once show the first 80 characters of a text or the name of a file. The rest is sent when you tap Copy or Save. What a password manager marks as secret is not offered, though the iPhone shows whatever is on the Mac’s screen. You can turn copying and files off in the Mac’s menu. What is copied on the iPhone is read only when you tap Paste.</li>
 <li>If you use a VPN, its maker handles your account with it under its own privacy policy. Deskthru gives it nothing but the encrypted traffic.</li>
 </ul>
 
 <h2>What the apps ask for, and why</h2>
 <ul>
 <li><strong>On the iPhone:</strong> the local network, to find your Mac. The camera, to scan the code, which saves and sends no picture, and to take a photo you send. The microphone, only while you turn it on, so that a call on your Mac hears you. Face ID, if you turn it on. Photos and files reach the app only when you pick them.</li>
-<li><strong>On the Mac:</strong> Screen Recording, to show its screen and play its sound on your iPhone. Accessibility, to move the pointer and type. The local network, so that your iPhone can find it. The sound driver for the microphone is optional, and asks for the Mac’s password once.</li>
+<li><strong>On the Mac:</strong> Screen Recording, to show its screen and play its sound on your iPhone. Accessibility, to move the pointer and type, and to find the text cursor so that the iPhone can keep it in view; what is written there is not read. The local network, so that your iPhone can find it. macOS may also ask about the Downloads folder, to save files you send, and about pasting from other apps, to offer what you copied. The sound driver for the microphone is optional, and adding or removing it asks for the Mac’s password.</li>
 </ul>
 
 <h2>What others learn</h2>
 <ul>
-<li><strong>Buying:</strong> Deskthru Pro is bought from Apple, which takes the payment under its own privacy policy. Apple tells us that a purchase was made and in which country, never who made it.</li>
+<li><strong>Buying:</strong> Deskthru Pro is bought from Apple, which takes the payment under its own privacy policy. The iPhone app asks the App Store for the price and whether you have bought it. Apple tells us that a purchase was made and in which country, never who made it.</li>
 <li><strong>Apple’s reports:</strong> if you have chosen on your iPhone to share analytics with app developers, Apple may show us crash reports and counts of use that do not say who you are. The apps themselves send nothing.</li>
 <li><strong>Downloads:</strong> the Mac app comes from GitHub, which sees your internet address, as any website does. See GitHub’s privacy statement.</li>
 </ul>
@@ -37,7 +38,7 @@
 <h2>How to delete your data or withdraw permission</h2>
 <ul>
 <li><strong>A paired device:</strong> remove the Mac from the list on the iPhone, or the iPhone from the list in the Mac’s menu. This removes what is kept about it, and an iPhone taken off the Mac’s list loses access at once.</li>
-<li><strong>Before deleting an app,</strong> remove the devices from its list first: deleting an app does not empty the keychain.</li>
+<li><strong>Before deleting an app,</strong> remove the devices from its list first: deleting an app does not empty the keychain. The app’s own key, a random number that says nothing about you, stays there.</li>
 <li><strong>Permissions:</strong> turn any of them off in the iPhone’s or the Mac’s own settings.</li>
 </ul>
 <p>We hold no copy of what is on your devices. What we may have from you is an email or a GitHub post you sent us.</p>
