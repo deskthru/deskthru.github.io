@@ -10,6 +10,7 @@ SITE = 'https://deskthru.github.io'
 REPO = 'https://github.com/deskthru/deskthru'
 PAGES = {
     'index': ('Deskthru: your desk, thru your thumb', 'Your Mac on your iPhone: its screen, sound, keyboard and pointer, made for a small screen and one hand. No server, no account.', '/'),
+    'privacy': ('Privacy | Deskthru', 'What Deskthru keeps on your devices, what leaves them, and how to delete it.', '/privacy'),
     'support': ('Help | Deskthru', 'How to set up Deskthru on your Mac and iPhone, and where to write.', '/support'),
     '404': ('Page not found | Deskthru', 'This page does not exist.', '/404'),
 }
@@ -43,7 +44,7 @@ FRAME = '''<!doctype html>
 </main>
 <footer><div class="wrap">
 <span>Deskthru</span>
-<nav aria-label="Footer"><a href="{repo}/releases">Releases</a><a href="/support">Help</a><a href="mailto:desk@plainlab.dev">desk@plainlab.dev</a></nav>
+<nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="{repo}/releases">Releases</a><a href="/support">Help</a><a href="mailto:desk@plainlab.dev">desk@plainlab.dev</a></nav>
 <p>Deskthru is independent. It is not made, endorsed or sponsored by Apple or by any VPN it works over. Mac, iPhone and the other names belong to their owners.</p>
 </div></footer>
 </body>
