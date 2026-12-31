@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- The made-up Mac desktop in the pictures. Drawn at 1125 x 603, the shape an iPhone 18 Pro asks for; see README.md. -->
+<meta charset="utf-8">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { width: 1125px; height: 603px; overflow: hidden; font: 13px/1.35 -apple-system, system-ui, sans-serif; color: #2a1038; background: #2a1038; }
+.sky { position: absolute; inset: 0; background: linear-gradient(180deg, #2a1038 0%, #5b1f8a 38%, #b05ce0 66%, #ffb86b 100%); }
+.sun { position: absolute; left: 730px; top: 250px; width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #fff0c2, #ffd15c 55%, #ffb347); box-shadow: 0 0 120px 40px rgb(255 209 92 / 35%); }
+.hill { position: absolute; border-radius: 50%; }
+.h1 { left: -180px; top: 400px; width: 900px; height: 520px; background: #6a2aa3; }
+.h2 { left: 520px; top: 430px; width: 900px; height: 520px; background: #4a1a78; }
+.h3 { left: 120px; top: 500px; width: 1100px; height: 520px; background: #2a1038; }
+.bar { position: absolute; inset: 0 0 auto 0; height: 26px; display: flex; align-items: center; gap: 18px; padding: 0 14px; background: rgb(42 16 56 / 55%); color: #fff; font-size: 13px; backdrop-filter: blur(20px); }
+.bar b { font-weight: 700; }
+.bar .mark { width: 13px; height: 13px; border-radius: 4px; background: #c77dff; }
+.bar .right { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+.bar .phone { width: 9px; height: 15px; border: 1.6px solid #fff; border-radius: 3px; }
+.window { position: absolute; border-radius: 12px; background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 30%), 0 22px 50px rgb(20 4 30 / 50%); overflow: hidden; }
+.top { height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 13px; background: #f4eef9; border-bottom: 1px solid #e6daf0; font-weight: 600; }
+.top i { width: 12px; height: 12px; border-radius: 50%; background: #ff6159; }
+.top i + i { background: #ffbd2e; }
+.top i + i + i { background: #28c941; }
+.top span { margin-left: 10px; }
+.orders { left: 34px; top: 46px; width: 668px; height: 478px; }
+.orders .body { display: grid; grid-template-columns: 150px 1fr; height: calc(100% - 38px); }
+.side { background: #faf6fd; border-right: 1px solid #eee3f6; padding: 14px 10px; font-size: 13px; }
+.side p { padding: 6px 10px; border-radius: 7px; color: #65527a; }
+.side p.on { background: #8b2fc9; color: #fff; font-weight: 600; }
+.side h6 { margin: 14px 10px 4px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #a493b5; }
+.main { padding: 18px 22px; }
+.main h1 { font-size: 23px; letter-spacing: -0.02em; }
+.main .sub { color: #7c6a8f; margin-top: 2px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.cards div { padding: 12px 14px; border-radius: 12px; background: #f6effc; }
+.cards div:nth-child(2) { background: #fff4d6; }
+.cards small { display: block; color: #7c6a8f; font-size: 12px; }
+.cards strong { font-size: 24px; letter-spacing: -0.02em; }
+.cards em { font-style: normal; font-size: 12px; font-weight: 600; color: #1f9d55; margin-left: 6px; }
+.chart { position: relative; display: flex; align-items: flex-end; gap: 13px; height: 190px; margin-top: 20px; padding: 0 6px 24px; border-bottom: 1px solid #eadff4; }
+.chart div { position: relative; flex: 1; border-radius: 7px 7px 0 0; background: #d9b8f5; }
+.chart div.now { background: #8b2fc9; }
+.chart div.later { background: none; border: 2px dashed #d9b8f5; border-bottom: 0; }
+.chart div::after { content: attr(data-m); position: absolute; left: 0; right: 0; bottom: -21px; text-align: center; font-size: 11px; color: #8f7fa1; }
+.tip { position: absolute; left: 468px; top: 214px; padding: 7px 11px; border-radius: 9px; background: #2a1038; color: #fff; font-size: 12px; box-shadow: 0 8px 18px rgb(20 4 30 / 30%); }
+.tip b { color: #ffd15c; }
+.notes { left: 742px; top: 74px; width: 342px; height: 402px; }
+.notes .body { padding: 16px 20px; }
+.notes h2 { font-size: 20px; letter-spacing: -0.02em; }
+.notes .when { color: #a493b5; font-size: 12px; margin: 2px 0 12px; }
+.notes li { list-style: none; display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 14px; }
+.notes li::before { content: ''; flex: none; width: 17px; height: 17px; margin-top: 1px; border-radius: 50%; border: 2px solid #c9b6dc; }
+.notes li.done { color: #a493b5; text-decoration: line-through; }
+.notes li.done::before { border-color: #8b2fc9; background: #8b2fc9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M4 7l2.6 2.6L11 5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate(-1.5 -1.5)'/%3E%3C/svg%3E") center / cover; }
+.notes ul { padding: 0; }
+.notes p.say { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #fff4d6; font-size: 13px; }
+.dock { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; gap: 9px; padding: 7px 9px; border-radius: 17px; background: rgb(255 255 255 / 22%); box-shadow: 0 0 0 0.5px rgb(255 255 255 / 35%); backdrop-filter: blur(20px); }
+.dock i { width: 40px; height: 40px; border-radius: 10px; }
+</style>
+<div class="sky"></div><div class="sun"></div>
+<div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
+<div class="bar"><span class="mark"></span><b>Ledger</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+<span class="right"><span class="phone"></span><span>Tue 12 May&nbsp;&nbsp;9:41</span></span></div>
+
+<div class="window orders">
+<div class="top"><i></i><i></i><i></i><span>Paper Kite Studio: orders</span></div>
+<div class="body">
+<div class="side"><h6>Shop</h6><p class="on">Orders</p><p>Customers</p><p>Stock</p><h6>Reports</h6><p>This month</p><p>By product</p><p>Returns</p></div>
+<div class="main">
+<h1>Orders</h1><p class="sub">February to July, with what is expected</p>
+<div class="cards">
+<div><small>This month</small><strong>412</strong><em>+18%</em></div>
+<div><small>To send today</small><strong>27</strong></div>
+<div><small>Returns</small><strong>3</strong></div>
+</div>
+<div class="chart">
+<div style="height:44%" data-m="Feb"></div><div style="height:58%" data-m="Mar"></div><div style="height:82%" data-m="Apr"></div><div class="now" style="height:100%" data-m="May"></div><div class="later" style="height:70%" data-m="Jun"></div><div class="later" style="height:76%" data-m="Jul"></div>
+</div>
+<div class="tip"><b>May</b> 412 orders so far</div>
+</div>
+</div>
+</div>
+
+<div class="window notes">
+<div class="top"><i></i><i></i><i></i><span>Notes</span></div>
+<div class="body">
+<h2>Before the spring sale</h2><p class="when">Today, 9:12</p>
+<ul>
+<li class="done">Photos of the new kites</li>
+<li class="done">Prices checked with Maya</li>
+<li>Send 27 orders before noon</li>
+<li>Answer Linh about the blue one</li>
+<li>Print the labels</li>
+</ul>
+<p class="say">Out until 3. Check the orders from the phone.</p>
+</div>
+</div>
+
+<div class="dock"><i style="background:#8b2fc9"></i><i style="background:#ffd15c"></i><i style="background:#ff8a5c"></i><i style="background:#57c7a5"></i><i style="background:#5aa9ff"></i><i style="background:#f4eef9"></i></div>

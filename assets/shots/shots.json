@@ -1,0 +1,76 @@
+{
+	"desktop": {
+		"widths": [
+			720,
+			1200,
+			1800
+		],
+		"height": 964
+	},
+	"phone-desk": {
+		"widths": [
+			640,
+			1100,
+			1600
+		],
+		"height": 736
+	},
+	"phone-zoom": {
+		"widths": [
+			640,
+			1100,
+			1600
+		],
+		"height": 736
+	},
+	"phone-keys": {
+		"widths": [
+			640,
+			1100,
+			1600
+		],
+		"height": 736
+	},
+	"phone-controls": {
+		"widths": [
+			640,
+			1100,
+			1600
+		],
+		"height": 736
+	},
+	"phone-share": {
+		"widths": [
+			640,
+			1100,
+			1600
+		],
+		"height": 736
+	},
+	"phone-start": {
+		"widths": [
+			360,
+			640
+		],
+		"height": 1392
+	},
+	"phone-macs": {
+		"widths": [
+			360,
+			640
+		],
+		"height": 1392
+	},
+	"pair": {
+		"widths": [
+			720
+		],
+		"height": 866
+	},
+	"question": {
+		"widths": [
+			680
+		],
+		"height": 632
+	}
+}
