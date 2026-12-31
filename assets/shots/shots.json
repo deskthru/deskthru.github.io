@@ -63,14 +63,14 @@
 	},
 	"pair": {
 		"widths": [
-			720
+			800
 		],
-		"height": 866
+		"height": 918
 	},
 	"question": {
 		"widths": [
-			680
+			760
 		],
-		"height": 632
+		"height": 782
 	}
 }
